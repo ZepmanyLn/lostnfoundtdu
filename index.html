@@ -455,6 +455,16 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
   .nav-cta{display:none}
   .menu-btn{margin-left:auto}
 }
+
+/* ---------- 15. Đăng nhập ---------- */
+.auth-btn{white-space:nowrap}
+.who{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px;padding:14px 16px;border-radius:var(--r-md);border:1px solid var(--line);background:rgba(4,12,34,.45);font-size:.92rem}
+.who p{overflow-wrap:anywhere}
+.alert{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:0 0 18px;border-color:rgba(255,203,112,.6)}
+.filters #f-mine[aria-pressed="true"]{background:var(--grad);color:#06102b;border-color:transparent}
+@media (max-width:1100px){.nav-cta{margin-left:auto}.auth-btn{margin-left:0}}
+@media (max-width:640px){.nav-cta{display:none}.auth-btn{margin-left:auto}.menu-btn{margin-left:0}.filters #f-mine{flex:1 1 100%}}
+@media (max-width:420px){.brand span{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -513,6 +523,7 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
       <li><a href="#faq">Hỏi đáp</a></li>
     </ul>
     <a class="btn btn-primary btn-sm nav-cta" href="#dang-tin">Đăng tin</a>
+    <button class="btn btn-ghost btn-sm auth-btn" type="button" data-auth>Đăng nhập</button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Mở menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </nav>
 </header>
@@ -529,7 +540,7 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
         <button class="btn btn-primary" type="button" data-go="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Tìm đồ thất lạc</button>
         <button class="btn btn-ghost" type="button" data-go="post-found"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg>Báo tin nhặt được</button>
       </div>
-      <p class="demo-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Đây là bản demo. Mọi món đồ hiển thị là dữ liệu minh họa; tin bạn đăng chỉ lưu trên trình duyệt này.</p>
+      <p class="demo-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Đăng nhập bằng Google để đăng tin. Tin đăng hiển thị cho mọi người; liên hệ chỉ mở cho người đã được xác minh.</p>
       <ul class="lifecycle" aria-label="Ba trạng thái của một tin">
         <li><span class="status s-new">Mới đăng</span></li>
         <li><span class="status s-verifying">Đang xác minh</span></li>
@@ -629,15 +640,15 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
   <div class="wrap">
     <div class="section-head" data-reveal>
       <h2>Tính năng chính, dùng thử được ngay</h2>
-      <p>Tất cả chạy trực tiếp trong trang bằng dữ liệu minh họa.</p>
+      <p>Xem và tìm đồ không cần tài khoản. Đăng tin và xác minh cần đăng nhập Google.</p>
     </div>
     <div class="features-grid">
       <ul class="glass feature-list" data-reveal>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg><div><h3>Đăng tin mất đồ</h3><p>Mô tả món đồ, nơi và ngày bạn làm mất.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="post-lost">Đăng thử</button></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><div><h3>Đăng tin nhặt được đồ</h3><p>Báo món đồ bạn đang giữ để chủ nhân tìm thấy.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="post-found">Đăng thử</button></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><div><h3>Tìm kiếm và lọc</h3><p>Theo tên, danh mục, địa điểm; gõ không dấu vẫn ra.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="search">Tìm thử</button></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><div><h3>Xem hình ảnh và thông tin</h3><p>Mỗi món có trang chi tiết kèm ảnh, mô tả và lịch sử.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="view">Xem thử</button></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Xác minh chủ sở hữu</h3><p>Đối chiếu đặc điểm riêng trước khi mở liên hệ và trao trả.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="verify">Xác minh thử</button></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg><div><h3>Đăng tin mất đồ</h3><p>Mô tả món đồ, nơi và ngày bạn làm mất.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="post-lost">Đăng tin</button></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg><div><h3>Đăng tin nhặt được đồ</h3><p>Báo món đồ bạn đang giữ để chủ nhân tìm thấy.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="post-found">Đăng tin</button></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><div><h3>Tìm kiếm và lọc</h3><p>Theo tên, danh mục, địa điểm; gõ không dấu vẫn ra.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="search">Tìm đồ</button></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><div><h3>Xem hình ảnh và thông tin</h3><p>Mỗi món có trang chi tiết kèm ảnh, mô tả và lịch sử.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="view">Xem tin</button></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Xác minh chủ sở hữu</h3><p>Đối chiếu đặc điểm riêng trước khi mở liên hệ và trao trả.</p></div><button class="btn btn-ghost btn-sm" type="button" data-go="verify">Xác minh</button></li>
       </ul>
       <div class="side">
         <div class="glass panel shimmer" data-reveal>
@@ -686,8 +697,10 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
   <div class="wrap">
     <div class="section-head" data-reveal>
       <h2>Tìm đồ thất lạc và đồ nhặt được</h2>
-      <p class="demo-note" style="color:var(--warn)">Dữ liệu minh họa: chưa kết nối máy chủ, không có người thật ở đầu bên kia.</p>
+      <p>Tin do người dùng đăng, cập nhật trực tiếp.</p>
     </div>
+
+    <div class="box alert" id="pending" hidden><p></p><button class="btn btn-primary btn-sm" type="button" id="show-pending">Xem tin của tôi</button></div>
 
     <div class="glass toolbar">
       <div class="search-field">
@@ -701,6 +714,7 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
           <button type="button" data-type="lost" aria-pressed="false">Đồ thất lạc</button>
           <button type="button" data-type="found" aria-pressed="false">Đồ nhặt được</button>
         </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="f-mine" aria-pressed="false" hidden>Tin của tôi</button>
         <select id="f-category" aria-label="Lọc theo danh mục"></select>
         <select id="f-location" aria-label="Lọc theo địa điểm"></select>
         <select id="f-status" aria-label="Lọc theo trạng thái"></select>
@@ -711,16 +725,15 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
       <span id="result-count" role="status"></span>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-ghost btn-sm" type="button" id="clear-filters" hidden>Xóa bộ lọc</button>
-        <button class="btn btn-ghost btn-sm" type="button" id="reset-data">Khôi phục dữ liệu mẫu</button>
       </div>
     </div>
 
     <div class="tickets" id="tickets"></div>
     <div class="glass empty" id="empty" hidden>
-      <h3>Chưa có tin nào khớp</h3>
-      <p>Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc. Nếu vẫn chưa thấy, hãy đăng tin để người khác biết bạn đang tìm.</p>
+      <h3 id="empty-title">Chưa có tin nào khớp</h3>
+      <p id="empty-text">Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc.</p>
       <div class="actions">
-        <button class="btn btn-ghost" type="button" data-clear>Xóa bộ lọc</button>
+        <button class="btn btn-ghost" type="button" data-clear id="empty-clear">Xóa bộ lọc</button>
         <button class="btn btn-primary" type="button" data-go="post-lost">Đăng tin mất đồ</button>
       </div>
     </div>
@@ -734,6 +747,7 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
       </div>
       <div class="post-grid">
         <form class="glass post-form" id="post-form" novalidate>
+          <div class="who" id="who"><p></p><button class="btn btn-ghost btn-sm" type="button" data-auth>Đăng nhập bằng Google</button></div>
           <div class="fields">
             <fieldset class="full">
               <legend>Loại tin</legend>
@@ -772,23 +786,23 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
             <div class="field">
               <label for="p-contact">Liên hệ <span class="opt">(tùy chọn)</span></label>
               <input id="p-contact" name="contact" maxlength="80" placeholder="Số điện thoại hoặc email" autocomplete="off" aria-describedby="h-contact e-contact">
-              <span class="hint" id="h-contact">Chỉ hiện sau khi xác minh thành công.</span>
+              <span class="hint" id="h-contact">Để trống sẽ dùng email Google của bạn. Chỉ người được xác minh mới thấy.</span>
               <p class="error" id="e-contact"></p>
             </div>
             <div class="field">
               <label for="p-photo">Ảnh đồ vật <span class="opt">(tùy chọn)</span></label>
               <input id="p-photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="h-photo e-photo">
-              <span class="hint" id="h-photo">Ảnh được thu nhỏ và chỉ lưu trên máy bạn.</span>
+              <span class="hint" id="h-photo">Ảnh được thu nhỏ. Ai cũng xem được.</span>
               <p class="error" id="e-photo"></p>
             </div>
             <div class="field full">
               <label for="p-secret">Đặc điểm giữ kín để xác minh <span class="opt">(tùy chọn)</span></label>
               <input id="p-secret" name="secret" maxlength="200" placeholder="Ví dụ: vết xước ở góc, vật bên trong, hình nền" autocomplete="off" aria-describedby="h-secret">
-              <span class="hint" id="h-secret">Không hiển thị công khai. Dùng để đối chiếu khi có người liên hệ.</span>
+              <span class="hint" id="h-secret">Chỉ bạn xem được. Dùng để đối chiếu khi có người liên hệ.</span>
             </div>
           </div>
           <div class="form-foot">
-            <button class="btn btn-primary" type="submit" id="submit-post"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Đăng tin</button>
+            <button class="btn btn-primary" type="submit" id="submit-post"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span id="submit-label">Đăng tin</span></button>
             <button class="btn btn-ghost" type="reset">Nhập lại</button>
           </div>
           <div class="success" id="post-success" role="status" hidden></div>
@@ -830,11 +844,11 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
       <p>Những điều người dùng hay muốn biết trước khi đăng tin.</p>
     </div>
     <div class="faq-list">
-      <details class="glass" data-reveal open><summary>LOST &amp; FOUND HUB là gì?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Là trạm đồ thất lạc thông minh: một nơi để đăng tin mất đồ, báo đồ nhặt được, tìm kiếm, xác minh chủ sở hữu và theo dõi việc trao trả. Trang bạn đang xem là bản demo của dự án.</p></details>
-      <details class="glass" data-reveal><summary>Làm thế nào để đăng tin mất đồ?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Vào mục <a href="#dang-tin">Đăng tin</a>, chọn “Tôi bị mất đồ”, điền tên món, danh mục, địa điểm, ngày và mô tả rồi bấm “Đăng tin”. Liên hệ, ảnh và đặc điểm giữ kín là tùy chọn.</p></details>
-      <details class="glass" data-reveal><summary>Làm thế nào để xác minh chủ sở hữu?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Người nhận mô tả một đặc điểm không công khai, như vết xước, vật bên trong hay hình nền. Người giữ đồ đối chiếu, khớp thì mới mở thông tin liên hệ. Khi nhận đồ, nên mang theo thẻ sinh viên hoặc giấy tờ tùy thân.</p></details>
-      <details class="glass" data-reveal><summary>Có mất phí khi sử dụng không?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Bản demo này dùng miễn phí và không cần đăng ký. Chính sách phí cho phiên bản triển khai thực tế chưa được công bố.</p></details>
-      <details class="glass" data-reveal><summary>Thông tin người dùng được bảo vệ như thế nào?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Trong bản demo, dữ liệu nằm trong bộ nhớ trình duyệt (localStorage) trên máy bạn và không được gửi lên máy chủ. Người dùng chung trình duyệt vẫn có thể xem, vì vậy đừng nhập thông tin nhạy cảm. Phiên bản thực tế cần thêm đăng nhập, mã hóa và phân quyền cho người quản lý.</p></details>
+      <details class="glass" data-reveal open><summary>LOST &amp; FOUND HUB là gì?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Là trạm đồ thất lạc thông minh: một nơi để đăng tin mất đồ, báo đồ nhặt được, tìm kiếm, xác minh chủ sở hữu và theo dõi việc trao trả.</p></details>
+      <details class="glass" data-reveal><summary>Làm thế nào để đăng tin mất đồ?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Đăng nhập bằng Google, vào mục <a href="#dang-tin">Đăng tin</a>, chọn “Tôi bị mất đồ”, điền tên món, danh mục, địa điểm, ngày và mô tả rồi bấm “Đăng tin”. Liên hệ, ảnh và đặc điểm giữ kín là tùy chọn.</p></details>
+      <details class="glass" data-reveal><summary>Làm thế nào để xác minh chủ sở hữu?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Người nhận mô tả một đặc điểm không công khai, như vết xước, vật bên trong hay hình nền. Người đăng tin đối chiếu, khớp thì hai bên mới thấy liên hệ của nhau. Khi nhận đồ, nên mang theo thẻ sinh viên hoặc giấy tờ tùy thân.</p></details>
+      <details class="glass" data-reveal><summary>Có mất phí khi sử dụng không?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Trang hiện không thu phí. Xem và tìm đồ không cần tài khoản; đăng tin cần đăng nhập Google.</p></details>
+      <details class="glass" data-reveal><summary>Thông tin người dùng được bảo vệ như thế nào?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Bạn đăng nhập qua Google, trang không nhận mật khẩu của bạn. Tên món, mô tả, địa điểm, ngày và ảnh ai cũng xem được. Đặc điểm giữ kín chỉ người đăng đọc được; liên hệ chỉ mở cho người đã được xác minh. Người quản trị dự án xem được toàn bộ dữ liệu. Trang dùng Google Analytics để thống kê lượt truy cập. Muốn gỡ tin, bạn mở tin của mình và bấm “Xóa tin này”.</p></details>
     </div>
   </div>
 </section>
@@ -868,7 +882,7 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
         </ul>
       </div>
     </div>
-    <p class="foot-end">Bản demo phục vụ trình bày dự án. Dữ liệu các món đồ trên trang là minh họa.</p>
+    <p class="foot-end">Tin đăng do người dùng cung cấp. Hãy xác minh kỹ trước khi trao trả.</p>
   </div>
 </footer>
 
@@ -883,17 +897,16 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
   <div class="dialog-body about">
     <h2 id="about-title">Về dự án LOST &amp; FOUND HUB</h2>
     <p>Mục tiêu là hỗ trợ cộng đồng trường học và nơi công cộng tìm kiếm, tiếp nhận và trao trả đồ thất lạc qua một đầu mối chung.</p>
-    <h3>Bản demo đã làm được</h3>
+    <h3>Trang đã làm được</h3>
     <ul>
-      <li>Đăng tin mất đồ, nhặt được đồ, kèm ảnh</li>
+      <li>Đăng nhập Google, đăng tin mất đồ hoặc nhặt được kèm ảnh</li>
       <li>Tìm kiếm, lọc và gợi ý tin có thể khớp theo quy tắc đơn giản</li>
-      <li>Mô phỏng xác minh chủ sở hữu và theo dõi trạng thái</li>
+      <li>Xác minh chủ sở hữu và theo dõi trạng thái</li>
       <li>Tạo mã QR cho trạm</li>
     </ul>
     <h3>Định hướng phát triển (đề xuất)</h3>
     <ul>
-      <li>Máy chủ và cơ sở dữ liệu dùng chung</li>
-      <li>Đăng nhập bằng tài khoản nhà trường</li>
+      <li>Giới hạn đăng nhập bằng email nhà trường</li>
       <li>Thông báo khi có tin khớp</li>
       <li>Trang quản lý cho đơn vị phụ trách trạm</li>
       <li>Trạm tủ đồ thật có khóa điện tử</li>
@@ -908,17 +921,31 @@ noscript p{position:fixed;inset:auto 0 0;z-index:90;padding:14px;background:var(
      ===================================================================== -->
 <script>
 /* =====================================================================
-   LOST & FOUND HUB – MÃ XỬ LÝ
-   1. Cấu hình          5. Danh sách & bộ lọc     9.  Mã QR
-   2. Hàm tiện ích      6. Chi tiết & xác minh    10. Hiệu ứng giao diện
-   3. Dữ liệu mẫu       7. Biểu mẫu đăng tin      11. Khởi động
-   4. Lưu trữ           8. Điều hướng nút bấm
+   LOST & FOUND HUB – MÃ XỬ LÝ (bản dùng Firebase)
+   1. Cấu hình            5. Danh sách & bộ lọc      9.  Điều hướng nút bấm
+   2. Hàm tiện ích        6. Chi tiết & xác minh     10. Mã QR
+   3. Kết nối Firebase    7. Biểu mẫu đăng tin       11. Hiệu ứng giao diện
+   4. Đăng nhập           8. Gợi ý tin khớp          12. Khởi động
+   Quyền đọc/ghi được máy chủ kiểm soát bằng file luật Firestore đi kèm.
    ===================================================================== */
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
 
-  /* ---------- 1. CẤU HÌNH (sửa danh mục, trạng thái tại đây) ---------- */
-  const STORE_KEY = 'lostfoundhub.demo.v1';
+  /* ---------- 1. CẤU HÌNH ---------- */
+  /* Cấu hình web của Firebase được phép công khai; dữ liệu được bảo vệ bằng luật Firestore */
+  const firebaseConfig = {
+    apiKey: 'AIzaSyAJqYsfwsXh36XlBwizKZEN3BBarhWIoRA',
+    authDomain: 'lost-and-found-bf137.firebaseapp.com',
+    projectId: 'lost-and-found-bf137',
+    storageBucket: 'lost-and-found-bf137.firebasestorage.app',
+    messagingSenderId: '18825526997',
+    appId: '1:18825526997:web:882da6c40656e623126c5c',
+    measurementId: 'G-KTD3EJLCPS'
+  };
+  /* Chỉ cho email trường: ghi đuôi email, ví dụ 'truong.edu.vn' (nhớ sửa cả emailPattern() trong luật) */
+  const ALLOWED_EMAIL_DOMAIN = '';
+  const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
+
   const CATEGORIES = {
     giayto:   { label: 'Giấy tờ, thẻ',        icon: 'card' },
     vitui:    { label: 'Ví, balo, túi',       icon: 'bag' },
@@ -930,9 +957,11 @@ document.addEventListener('DOMContentLoaded', function () {
   };
   const TYPES = { lost: 'Mất đồ', found: 'Nhặt được' };
   const STATUS = { new: 'Mới đăng', verifying: 'Đang xác minh', returned: 'Đã trao trả' };
+  const MAX_PHOTO = 450000; /* số ký tự tối đa của ảnh sau khi thu nhỏ */
   const PAGE_SIZE = window.matchMedia('(max-width: 640px)').matches ? 4 : 8;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const inApp = /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//i.test(navigator.userAgent);
 
   /* ---------- 2. HÀM TIỆN ÍCH ---------- */
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -958,8 +987,10 @@ document.addEventListener('DOMContentLoaded', function () {
     el.className = 'toast' + (bad ? ' bad' : '');
     el.innerHTML = icon(bad ? 'info' : 'check') + '<span></span>';
     el.lastChild.textContent = message;
-    $('#toasts').append(el);
-    setTimeout(() => el.remove(), 5500);
+    /* Khi hộp thoại đang mở, thông báo phải nằm trong hộp thoại mới nhìn thấy được */
+    const host = $('dialog[open]');
+    if (host) { el.style.cssText = 'position:sticky;bottom:12px;margin:0 16px 16px'; host.append(el); } else $('#toasts').append(el);
+    setTimeout(() => el.remove(), 7000);
   }
 
   /* Nút nguy hiểm: phải bấm hai lần mới thực hiện */
@@ -979,103 +1010,133 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 4000);
   }
 
-  /* ---------- 3. DỮ LIỆU MẪU (chỉ để minh họa) ---------- */
-  function sampleItems() {
-    const stamp = (ago, hour) => Math.min(daysAgo(ago).setHours(hour, 15, 0, 0), Date.now());
-    const make = (num, type, name, category, iconName, location, ago, desc, extra) => Object.assign({
-      id: 'LF-' + num, type, name, category, icon: iconName, location, date: isoDate(daysAgo(ago)), desc,
-      contact: '', secret: '', photo: '', status: 'new', claim: null, sample: true,
-      createdAt: stamp(ago, 9), log: [{ t: stamp(ago, 9), text: 'Đăng tin' }]
-    }, extra);
-
-    return [
-      make(1001, 'found', 'Ví da màu nâu', 'vitui', 'wallet', 'Thư viện, tầng 2', 1,
-        'Ví gập đôi bằng da màu nâu, nhặt được ở bàn đọc gần cửa sổ.', {
-          secret: 'Ngăn phụ có một vé gửi xe và một tấm ảnh nhỏ.', status: 'verifying',
-          claim: { answer: 'Ví của mình có kẹp vé gửi xe ở ngăn phụ và một tấm ảnh 3x4.', contact: '', approved: false },
-          log: [{ t: stamp(1, 9), text: 'Đăng tin' }, { t: stamp(0, 8), text: 'Nhận yêu cầu xác minh' }]
-        }),
-      make(1002, 'lost', 'Thẻ sinh viên', 'giayto', 'card', 'Căng tin', 1,
-        'Thẻ để trong bao nhựa trong, có dây đeo màu xanh dương.'),
-      make(1003, 'found', 'Chùm chìa khóa móc gấu bông', 'chiakhoa', 'key', 'Nhà xe khu B', 2,
-        'Chùm ba chìa, có móc treo hình gấu nhỏ. Nhặt được cạnh lối ra.', { secret: 'Một chìa có quấn băng keo đỏ.' }),
-      make(1004, 'found', 'Tai nghe không dây hộp trắng', 'dientu', 'phones', 'Phòng A203', 2,
-        'Hộp sạc màu trắng, bỏ quên trong ngăn bàn sau tiết học chiều.', { secret: 'Nắp hộp có dán hình ngôi sao.' }),
-      make(1005, 'lost', 'Tai nghe không dây màu trắng', 'dientu', 'phones', 'Phòng A203', 3,
-        'Mình để quên trong ngăn bàn dãy giữa. Trên nắp hộp có dấu hiệu riêng.'),
-      make(1006, 'found', 'Bình nước giữ nhiệt xanh', 'dodung', 'bottle', 'Sân thể thao', 5,
-        'Bình thép màu xanh, để trên ghế đá sau giờ thể dục.', {
-          status: 'returned', claim: { answer: 'Đáy bình có khắc chữ cái đầu tên mình.', contact: '', approved: true },
-          log: [{ t: stamp(5, 9), text: 'Đăng tin' }, { t: stamp(4, 10), text: 'Nhận yêu cầu xác minh' },
-                { t: stamp(4, 14), text: 'Thông tin khớp, đã xác minh' }, { t: stamp(3, 11), text: 'Đã trao trả' }]
-        }),
-      make(1007, 'lost', 'Áo khoác đồng phục', 'quanao', 'shirt', 'Hội trường', 6,
-        'Áo khoác xanh navy, cỡ L, vắt trên ghế sau buổi sinh hoạt.'),
-      make(1008, 'found', 'Máy tính cầm tay', 'dodung', 'calc', 'Phòng B105', 8,
-        'Máy tính khoa học màu đen, còn trên bàn đầu sau giờ kiểm tra.', { secret: 'Mặt sau có ghi tên viết tắt.' })
-    ];
+  function errorText(err) {
+    if (err && err.code === 'permission-denied') return 'Máy chủ từ chối thao tác. Có thể tin vừa được người khác cập nhật, hoặc luật Firestore chưa được dán.';
+    if (err && err.code === 'resource-exhausted') return 'Đã hết hạn mức miễn phí trong ngày. Hãy thử lại sau.';
+    return 'Không gửi được. Kiểm tra kết nối mạng rồi thử lại.';
   }
 
-  /* ---------- 4. LƯU TRỮ (localStorage) ---------- */
-  function cleanItem(it) {
-    const valid = it && typeof it.id === 'string' && /^LF-\d+$/.test(it.id) && has(TYPES, it.type) &&
-      has(STATUS, it.status) && has(CATEGORIES, it.category) && typeof it.name === 'string' &&
-      typeof it.location === 'string' && typeof it.desc === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(it.date) && Array.isArray(it.log);
+  /* ---------- 3. KẾT NỐI FIREBASE ---------- */
+  let fb = null;              /* các hàm Firebase sau khi tải xong */
+  let user = null;            /* người đang đăng nhập */
+  let items = [];             /* danh sách tin, tự cập nhật từ máy chủ */
+  let loadState = 'loading';  /* loading | ready | error */
+  let loadHint = 'Kiểm tra kết nối mạng rồi tải lại trang.';
+
+  const millis = (t) => (t && typeof t.toMillis === 'function') ? t.toMillis() : 0;
+
+  function cleanItem(id, d) {
+    const valid = d && has(TYPES, d.type) && has(STATUS, d.status) && has(CATEGORIES, d.category) &&
+      typeof d.name === 'string' && typeof d.location === 'string' && typeof d.desc === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date);
     if (!valid) return null;
-    if (typeof it.photo !== 'string' || !it.photo.startsWith('data:image/')) it.photo = '';
-    if (!/^[a-z]+$/.test(it.icon || '')) it.icon = CATEGORIES[it.category].icon;
-    return it;
+    return {
+      id, code: 'LF-' + id.slice(0, 6).toUpperCase(), type: d.type, status: d.status, category: d.category,
+      icon: CATEGORIES[d.category].icon, name: d.name, location: d.location, desc: d.desc, date: d.date,
+      photo: typeof d.photo === 'string' && d.photo.startsWith('data:image/') ? d.photo : '',
+      ownerUid: d.ownerUid, claimUid: d.claimUid || null, approved: d.approved === true,
+      createdAt: millis(d.createdAt), claimedAt: millis(d.claimedAt), approvedAt: millis(d.approvedAt),
+      rejectedAt: millis(d.rejectedAt), returnedAt: millis(d.returnedAt)
+    };
   }
 
-  function loadItems() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (saved && Array.isArray(saved.items)) return saved.items.map(cleanItem).filter(Boolean);
-    } catch (err) { /* dữ liệu hỏng hoặc trình duyệt chặn lưu: dùng dữ liệu mẫu */ }
-    return sampleItems();
-  }
+  const itemRef = (id) => fb.doc(fb.db, 'items', id);
+  const privateRef = (id, name) => fb.doc(fb.db, 'items', id, 'private', name);
+  const claimRef = (id, uid) => fb.doc(fb.db, 'items', id, 'claims', uid);
 
-  let items = loadItems();
-  let storageWarned = false;
-
-  function saveItems() {
+  async function connect() {
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ items }));
+      const [appMod, authMod, storeMod] = await Promise.all(['app', 'auth', 'firestore'].map((n) => import(SDK + 'firebase-' + n + '.js')));
+      const app = appMod.initializeApp(firebaseConfig);
+      const auth = authMod.getAuth(app);
+      auth.languageCode = 'vi';
+      fb = Object.assign({ auth, db: storeMod.getFirestore(app) }, authMod, storeMod);
+
+      fb.onAuthStateChanged(auth, (next) => {
+        user = next;
+        if (!user) filters.mine = false;
+        privateCache.clear();
+        renderAuth();
+        refresh();
+        if (itemDialog.open) renderDetail();
+      });
+
+      const latest = fb.query(fb.collection(fb.db, 'items'), fb.orderBy('createdAt', 'desc'), fb.limit(200));
+      fb.onSnapshot(latest, { includeMetadataChanges: true }, (snap) => {
+        /* Kết quả rỗng lấy từ bộ đệm nghĩa là chưa nối được máy chủ */
+        if (snap.empty && snap.metadata.fromCache) return;
+        loadState = 'ready';
+        items = snap.docs.map((d) => cleanItem(d.id, d.data({ serverTimestamps: 'estimate' }))).filter(Boolean);
+        refresh();
+        if (itemDialog.open) renderDetail();
+      }, (err) => {
+        loadState = 'error';
+        if (err.code === 'permission-denied') loadHint = 'Máy chủ chưa cho đọc dữ liệu: hãy kiểm tra đã Publish luật Firestore chưa.';
+        refresh();
+      });
+      /* Quá lâu mà chưa có phản hồi thì báo cho người dùng */
+      setTimeout(() => { if (loadState === 'loading') { loadState = 'error'; refresh(); } }, 12000);
+
+      /* Thống kê truy cập (không bắt buộc) */
+      import(SDK + 'firebase-analytics.js').then(async (m) => { if (await m.isSupported()) m.getAnalytics(app); }).catch(() => {});
     } catch (err) {
-      if (!storageWarned) toast('Trình duyệt không cho lưu (bộ nhớ đầy hoặc bị chặn). Thay đổi sẽ mất khi đóng trang.', true);
-      storageWarned = true;
+      loadState = 'error';
+      refresh();
     }
   }
 
-  const findItem = (id) => items.find((it) => it.id === id);
-  const addLog = (it, text) => it.log.push({ t: Date.now(), text });
+  /* ---------- 4. ĐĂNG NHẬP ---------- */
+  const AUTH_ERRORS = {
+    'auth/popup-blocked': 'Trình duyệt đang chặn cửa sổ đăng nhập. Hãy cho phép cửa sổ bật lên rồi thử lại.',
+    'auth/unauthorized-domain': `Tên miền ${location.hostname} chưa có trong Authorized domains của Firebase.`,
+    'auth/operation-not-allowed': 'Đăng nhập Google chưa được bật trong Firebase.',
+    'auth/operation-not-supported-in-this-environment': 'Không đăng nhập được khi mở file trực tiếp. Hãy mở trang đã đưa lên mạng.',
+    'auth/network-request-failed': 'Mất kết nối mạng. Hãy thử lại.'
+  };
 
-  /* Gợi ý tin có thể khớp: khác loại, cùng danh mục, có từ trùng trong tên; cộng điểm nếu trùng địa điểm */
-  const STOP = new Set(['cái', 'chiếc', 'con', 'một', 'màu', 'có', 'và', 'ở', 'bị', 'mất', 'nhặt', 'được', 'đồ', 'của', 'không', 'phòng', 'khu', 'tầng']);
-  const keywords = (s) => new Set(words(s).filter((w) => !STOP.has(w)));
-  const overlap = (a, b) => Array.from(keywords(a)).filter((w) => keywords(b).has(w)).length;
+  /* Gọi thẳng từ sự kiện bấm nút để trình duyệt không chặn cửa sổ Google */
+  function signIn() {
+    if (inApp) { toast('Google không cho đăng nhập trong Zalo, Messenger. Hãy mở trang bằng Chrome hoặc Safari.', true); return; }
+    if (!fb) { toast('Chưa kết nối được máy chủ. Hãy thử lại sau giây lát.', true); return; }
+    const provider = new fb.GoogleAuthProvider();
+    const params = { prompt: 'select_account' };
+    if (ALLOWED_EMAIL_DOMAIN) params.hd = ALLOWED_EMAIL_DOMAIN;
+    provider.setCustomParameters(params);
+    fb.signInWithPopup(fb.auth, provider).then(async (result) => {
+      if (ALLOWED_EMAIL_DOMAIN && !result.user.email.endsWith('@' + ALLOWED_EMAIL_DOMAIN)) {
+        await fb.signOut(fb.auth);
+        toast(`Chỉ đăng nhập được bằng email @${ALLOWED_EMAIL_DOMAIN}.`, true);
+        return;
+      }
+      toast('Đã đăng nhập.');
+    }).catch((err) => {
+      if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request') return;
+      toast(AUTH_ERRORS[err.code] || 'Đăng nhập chưa thành công. Hãy thử lại.', true);
+    });
+  }
 
-  function findMatches(item) {
-    return items
-      .filter((o) => o.id !== item.id && o.type !== item.type && o.category === item.category && o.status !== 'returned')
-      .map((o) => {
-        const nameHits = overlap(item.name, o.name);
-        const score = nameHits ? 2 + Math.min(nameHits, 2) * 2 + (overlap(item.location, o.location) ? 2 : 0) : 0;
-        return { item: o, score };
-      })
-      .filter((m) => m.score >= 4)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 3)
-      .map((m) => m.item);
+  function renderAuth() {
+    $$('[data-auth]').forEach((b) => {
+      const inForm = b.closest('#who');
+      b.textContent = user ? 'Đăng xuất' : inForm ? 'Đăng nhập bằng Google' : 'Đăng nhập';
+      b.title = user ? user.email : '';
+    });
+    $('#who p').textContent = user ? `Đang đăng nhập: ${user.displayName || user.email} (${user.email})` : 'Cần đăng nhập để đăng tin.';
+    $('#submit-label').textContent = user ? 'Đăng tin' : 'Đăng nhập để đăng tin';
+    $('#f-mine').hidden = !user;
   }
 
   /* ---------- 5. DANH SÁCH & BỘ LỌC ---------- */
-  const filters = { q: '', type: 'all', category: 'all', location: 'all', status: 'all' };
+  const filters = { q: '', type: 'all', category: 'all', location: 'all', status: 'all', mine: false };
   let limit = PAGE_SIZE;
+
+  const findItem = (id) => items.find((it) => it.id === id);
+  const isOwner = (it) => !!user && it.ownerUid === user.uid;
+  const isClaimer = (it) => !!user && it.claimUid === user.uid;
+  const needsMyReview = (it) => isOwner(it) && it.status === 'verifying' && !it.approved;
 
   /* Gõ có dấu thì so khớp có dấu; gõ không dấu thì bỏ dấu cả hai bên */
   function matchesQuery(it, query) {
-    const hay = words([it.id, it.name, it.desc, it.location, CATEGORIES[it.category].label].join(' '));
+    const hay = words([it.code, it.name, it.desc, it.location, CATEGORIES[it.category].label].join(' '));
     const plain = hay.map(stripMarks);
     return words(query).every((t) => stripMarks(t) === t ? plain.some((w) => w.startsWith(t)) : hay.some((w) => w.startsWith(t)));
   }
@@ -1086,23 +1147,25 @@ document.addEventListener('DOMContentLoaded', function () {
         (filters.category === 'all' || it.category === filters.category) &&
         (filters.location === 'all' || it.location === filters.location) &&
         (filters.status === 'all' || it.status === filters.status) &&
+        (!filters.mine || isOwner(it) || isClaimer(it)) &&
         matchesQuery(it, filters.q))
-      .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+      .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
   }
 
   const mediaHTML = (it) => it.photo
     ? `<img src="${esc(it.photo)}" alt="Ảnh ${esc(it.name)}">`
-    : `${icon(it.icon, 'ticket-art')}<span class="art-note">Ảnh minh họa</span>`;
+    : `${icon(it.icon, 'ticket-art')}<span class="art-note">Chưa có ảnh</span>`;
 
   function ticketHTML(it, preview) {
+    const review = !preview && needsMyReview(it);
     return `<article class="ticket shimmer${preview ? '' : ' lift'}" data-id="${esc(it.id)}">
       <div class="ticket-media type-${it.type}">${mediaHTML(it)}<span class="badge badge-${it.type}">${TYPES[it.type]}</span><span class="hole" aria-hidden="true"></span></div>
       <div class="ticket-body">
         <h3>${esc(it.name)}</h3>
         <p class="meta">${icon('pin')}<span>${esc(it.location)}</span></p>
         <p class="meta">${icon('cal')}<span>${it.date ? fmtDate(it.date) : 'Chưa chọn ngày'}</span></p>
-        <div class="ticket-foot"><span class="status s-${it.status}">${STATUS[it.status]}</span><span class="code">${esc(it.id)}</span></div>
-        ${preview ? '' : `<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(it.id)}" aria-label="Xem chi tiết ${esc(it.name)}, mã ${esc(it.id)}">Xem chi tiết</button>`}
+        <div class="ticket-foot"><span class="status s-${it.status}">${review ? 'Chờ bạn đối chiếu' : STATUS[it.status]}</span><span class="code">${esc(it.code)}</span></div>
+        ${preview ? '' : `<button class="btn btn-ghost btn-sm" type="button" data-open="${esc(it.id)}" aria-label="Xem chi tiết ${esc(it.name)}, mã ${esc(it.code)}">Xem chi tiết</button>`}
       </div>
     </article>`;
   }
@@ -1119,19 +1182,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function renderList() {
     const list = filteredItems();
-    const active = filters.q.trim() || ['type', 'category', 'location', 'status'].some((k) => filters[k] !== 'all');
+    const active = filters.q.trim() || filters.mine || ['type', 'category', 'location', 'status'].some((k) => filters[k] !== 'all');
     $('#tickets').innerHTML = list.slice(0, limit).map((it) => ticketHTML(it)).join('');
-    $('#result-count').textContent = active ? `${list.length} tin phù hợp trên tổng số ${items.length}` : `${items.length} tin trong dữ liệu demo`;
+    $('#result-count').textContent = loadState === 'loading' ? 'Đang kết nối máy chủ…'
+      : loadState === 'error' ? 'Chưa kết nối được máy chủ'
+      : active ? `${list.length} tin phù hợp trên tổng số ${items.length}` : `${items.length} tin đã đăng`;
+
+    const empty = loadState === 'loading' ? ['Đang tải tin…', 'Chờ một chút nhé.']
+      : loadState === 'error' ? ['Không tải được tin', loadHint]
+      : !items.length ? ['Chưa có tin nào', 'Hãy là người đầu tiên đăng tin.']
+      : ['Chưa có tin nào khớp', 'Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc.'];
+    $('#empty-title').textContent = empty[0];
+    $('#empty-text').textContent = empty[1];
+    $('#empty-clear').hidden = !active;
     $('#empty').hidden = list.length > 0;
     $('#load-more').hidden = list.length <= limit;
     $('#clear-filters').hidden = !active;
+    $('#f-mine').setAttribute('aria-pressed', String(filters.mine));
     $$('.segmented button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === filters.type)));
+
+    const waiting = items.filter(needsMyReview).length;
+    $('#pending').hidden = !waiting;
+    if (waiting) $('#pending p').textContent = `Bạn có ${waiting} tin đang chờ đối chiếu.`;
   }
 
   function refresh() { renderFilterOptions(); renderList(); }
 
   function clearFilters() {
-    Object.assign(filters, { q: '', type: 'all', category: 'all', location: 'all', status: 'all' });
+    Object.assign(filters, { q: '', type: 'all', category: 'all', location: 'all', status: 'all', mine: false });
     $('#q').value = '';
     limit = PAGE_SIZE;
     refresh();
@@ -1146,21 +1224,42 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!b) return;
     filters.type = b.dataset.type; limit = PAGE_SIZE; renderList();
   });
+  $('#f-mine').addEventListener('click', () => { filters.mine = !filters.mine; limit = PAGE_SIZE; renderList(); });
+  $('#show-pending').addEventListener('click', () => { clearFilters(); filters.mine = true; renderList(); });
   $('#clear-filters').addEventListener('click', clearFilters);
   $('#load-more').addEventListener('click', () => { limit += PAGE_SIZE; renderList(); });
-  $('#reset-data').addEventListener('click', (e) => confirmTwice(e.currentTarget, 'Bấm lần nữa để xóa tin đã đăng', () => {
-    items = sampleItems(); saveItems(); $('#post-success').hidden = true; clearFilters(); toast('Đã khôi phục dữ liệu mẫu.');
-  }));
 
   /* ---------- 6. CHI TIẾT MÓN ĐỒ & XÁC MINH ---------- */
   const itemDialog = $('#item-dialog');
+  const privateCache = new Map(); /* phần thông tin kín đã tải, theo từng trạng thái tin */
   let currentId = null;
+  let renderedKey = '';
 
-  function openItem(id, message) {
+  const stateKey = (it) => [it.id, it.status, it.approved, it.claimUid, user ? user.uid : ''].join('|');
+
+  function openItem(id) {
     currentId = id;
-    renderDetail(message);
+    renderedKey = '';
+    renderDetail();
     if (!itemDialog.open) itemDialog.showModal();
     itemDialog.scrollTop = 0;
+  }
+
+  /* Chỉ xin máy chủ đúng phần mà vai trò hiện tại được phép đọc */
+  async function loadPrivate(it) {
+    const read = async (ref) => {
+      try { const snap = await fb.getDoc(ref); return snap.exists() ? snap.data() : null; } catch (err) { return null; }
+    };
+    const data = { secret: '', ownerContact: '', claim: null };
+    if (isOwner(it)) {
+      data.secret = ((await read(privateRef(it.id, 'secret'))) || {}).value || '';
+      data.ownerContact = ((await read(privateRef(it.id, 'contact'))) || {}).value || '';
+      if (it.claimUid) data.claim = await read(claimRef(it.id, it.claimUid));
+    } else if (user) {
+      data.claim = await read(claimRef(it.id, user.uid));
+      if (isClaimer(it) && it.approved) data.ownerContact = ((await read(privateRef(it.id, 'contact'))) || {}).value || '';
+    }
+    return data;
   }
 
   function trackHTML(status) {
@@ -1168,81 +1267,121 @@ document.addEventListener('DOMContentLoaded', function () {
     return `<ol class="track" aria-label="Tiến trình: ${STATUS[status]}">${Object.values(STATUS).map((l, i) => `<li class="${i <= level ? 'done' : ''}">${l}</li>`).join('')}</ol>`;
   }
 
-  /* Phần hành động thay đổi theo trạng thái: mới đăng → chờ đối chiếu → đã xác minh → đã trả */
-  function actionHTML(it) {
-    if (it.status === 'returned') {
-      return `<div class="box"><h3>Món đồ đã về đúng chủ</h3><p style="margin:0">Tin này đã hoàn tất, không nhận thêm yêu cầu.</p></div>`;
+  const box = (title, text, extra = '') => `<div class="box"><h3>${title}</h3><p style="margin:0">${text}</p>${extra}</div>`;
+  const actions = (html) => `<div class="actions">${html}</div>`;
+
+  /* Phần hành động phụ thuộc vào trạng thái tin và vai trò của người đang xem */
+  function actionHTML(it, data) {
+    if (it.status === 'returned') return box('Món đồ đã về đúng chủ', 'Tin này đã hoàn tất, không nhận thêm yêu cầu.');
+
+    if (!user) {
+      if (it.status === 'verifying') return box('Đang xác minh', 'Đã có người gửi yêu cầu cho tin này.');
+      return box(it.type === 'found' ? 'Đây là đồ của bạn?' : 'Bạn đã nhặt được món này?', 'Đăng nhập Google để gửi yêu cầu xác minh.',
+        actions('<button class="btn btn-primary" type="button" data-act="login">Đăng nhập bằng Google</button>'));
     }
-    if (it.status === 'new') {
-      const isFound = it.type === 'found';
-      return `<form class="box" id="claim-form" novalidate>
-        <h3>${isFound ? 'Đây là đồ của bạn?' : 'Bạn đã nhặt được món này?'}</h3>
-        <p>${isFound ? 'Mô tả một đặc điểm chỉ chủ đồ mới biết.' : 'Mô tả món bạn đang giữ để người mất đối chiếu.'}</p>
-        <div class="field"><label for="c-answer">Đặc điểm nhận dạng</label><textarea id="c-answer" maxlength="300" aria-describedby="e-answer"></textarea><p class="error" id="e-answer"></p></div>
-        <div class="field"><label for="c-contact">Liên hệ của bạn <span class="opt">(tùy chọn)</span></label><input id="c-contact" maxlength="80" autocomplete="off" aria-describedby="e-c-contact"><p class="error" id="e-c-contact"></p></div>
-        <div class="actions"><button class="btn btn-primary" type="submit">Gửi yêu cầu xác minh</button></div>
-      </form>`;
+    if (!data) return box('Đang tải…', 'Đang lấy thông tin của bạn.');
+
+    if (isOwner(it)) {
+      if (it.status === 'new') return box('Đây là tin của bạn', 'Khi có người gửi yêu cầu, bạn đối chiếu ngay tại đây. Trang chưa gửi email báo, bạn nhớ mở lại xem.');
+      const claim = data.claim || { answer: 'Không tải được nội dung yêu cầu.', contact: '' };
+      if (!it.approved) {
+        return `<div class="box"><h3>Đối chiếu thông tin</h3><p>Chỉ bạn nhìn thấy phần này.</p>
+          <div class="compare"><div><small>Bạn giữ kín</small>${esc(data.secret || 'Bạn không ghi đặc điểm giữ kín. Hãy đối chiếu với món đồ thật.')}</div><div><small>Người gửi yêu cầu mô tả</small>${esc(claim.answer)}</div></div>
+          ${actions('<button class="btn btn-primary" type="button" data-act="approve">Khớp, xác nhận</button><button class="btn btn-ghost" type="button" data-act="reject">Không khớp</button>')}</div>`;
+      }
+      return box('Đã xác minh, hẹn trao trả', `Liên hệ người yêu cầu: <strong>${esc(claim.contact)}</strong>. Hãy hẹn ở nơi đông người.`,
+        actions('<button class="btn btn-primary" type="button" data-act="return">Xác nhận đã trao trả</button><button class="btn btn-ghost" type="button" data-act="reject">Không đúng người, mở lại tin</button>'));
     }
-    const claim = it.claim || { answer: '', contact: '', approved: false };
-    if (!claim.approved) {
-      const hidden = it.secret || 'Người đăng không ghi đặc điểm giữ kín. Hãy đối chiếu với mô tả hoặc hỏi thêm khi gặp.';
-      return `<div class="box">
-        <h3>Đối chiếu thông tin</h3>
-        <p>Mô phỏng: ở bản thật, chỉ người đăng tin hoặc người quản lý trạm thấy phần này.</p>
-        <div class="compare"><div><small>Người đăng giữ kín</small>${esc(hidden)}</div><div><small>Người gửi yêu cầu mô tả</small>${esc(claim.answer)}</div></div>
-        <div class="actions"><button class="btn btn-primary" type="button" data-act="approve">Khớp, xác nhận</button><button class="btn btn-ghost" type="button" data-act="reject">Không khớp</button></div>
-      </div>`;
+
+    if (isClaimer(it)) {
+      return it.approved
+        ? box('Người đăng đã xác nhận', `Liên hệ người đăng: <strong>${esc(data.ownerContact || 'không tải được, hãy mở lại tin')}</strong>. Nhớ mang theo thẻ để đối chiếu.`)
+        : box('Đã gửi yêu cầu', 'Chờ người đăng đối chiếu. Bạn mở lại tin này để xem kết quả.');
     }
-    return `<div class="box">
-      <h3>Đã xác minh, hẹn trao trả</h3>
-      <p>Hãy gặp ở nơi đông người hoặc tại trạm, và mang theo thẻ để đối chiếu.</p>
-      <dl style="margin:0"><dt>Người đăng</dt><dd>${esc(it.contact || 'Không để lại liên hệ, nhờ trạm chuyển lời')}</dd><dt>Người yêu cầu</dt><dd>${esc(claim.contact || 'Không để lại liên hệ, nhờ trạm chuyển lời')}</dd></dl>
-      <div class="actions"><button class="btn btn-primary" type="button" data-act="return">Xác nhận đã trao trả</button></div>
-    </div>`;
+    if (it.status === 'verifying') return box('Đang xác minh', 'Đã có người khác gửi yêu cầu cho tin này.');
+
+    const isFound = it.type === 'found';
+    return `<form class="box" id="claim-form" novalidate>
+      <h3>${isFound ? 'Đây là đồ của bạn?' : 'Bạn đã nhặt được món này?'}</h3>
+      <p>${data.claim ? 'Yêu cầu trước của bạn chưa được chấp nhận. Bạn có thể gửi lại. ' : ''}${isFound ? 'Mô tả một đặc điểm chỉ chủ đồ mới biết.' : 'Mô tả món bạn đang giữ để người mất đối chiếu.'}</p>
+      <div class="field"><label for="c-answer">Đặc điểm nhận dạng</label><textarea id="c-answer" maxlength="300" aria-describedby="e-answer"></textarea><p class="error" id="e-answer"></p></div>
+      <div class="field"><label for="c-contact">Liên hệ của bạn <span class="opt">(để trống sẽ dùng email)</span></label><input id="c-contact" maxlength="80" autocomplete="off" aria-describedby="e-c-contact"><p class="error" id="e-c-contact"></p></div>
+      ${actions('<button class="btn btn-primary" type="submit">Gửi yêu cầu xác minh</button>')}
+    </form>`;
   }
 
   function matchesHTML(it) {
     const found = it.status === 'returned' ? [] : findMatches(it);
     if (!found.length) return '';
-    return `<h3>Tin có thể khớp</h3><p class="hint">Gợi ý theo danh mục, tên và địa điểm; vẫn cần xác minh.</p>
-      <ul class="matches">${found.map((m) => `<li><button type="button" data-open="${esc(m.id)}"><span>${TYPES[m.type]}: ${esc(m.name)}, ${esc(m.location)}</span><span class="code">${esc(m.id)}</span></button></li>`).join('')}</ul>`;
+    return `<h3>Tin có thể khớp</h3><p class="hint">Gợi ý theo danh mục, tên và địa điểm; vẫn cần xác minh.</p>${matchListHTML(found)}`;
   }
 
-  function renderDetail(message) {
+  const matchListHTML = (list) => `<ul class="matches">${list.map((m) => `<li><button type="button" data-open="${esc(m.id)}"><span>${TYPES[m.type]}: ${esc(m.name)}, ${esc(m.location)}</span><span class="code">${esc(m.code)}</span></button></li>`).join('')}</ul>`;
+
+  function logHTML(it) {
+    const log = [[it.createdAt, 'Đăng tin'], [it.claimedAt, 'Nhận yêu cầu xác minh'], [it.approvedAt, 'Thông tin khớp, đã xác minh'],
+      [it.rejectedAt, 'Một yêu cầu bị từ chối'], [it.returnedAt, 'Đã trao trả']]
+      .filter((l) => l[0]).sort((a, b) => a[0] - b[0]);
+    return `<ol class="log">${log.map(([t, text]) => `<li><time>${fmtTime(t)}</time><span>${text}</span></li>`).join('')}</ol>`;
+  }
+
+  function renderDetail() {
     const it = findItem(currentId);
-    if (!it) { itemDialog.close(); return; }
+    if (!it) { if (itemDialog.open) itemDialog.close(); return; }
+    const key = stateKey(it);
+    const data = privateCache.get(key);
+    const fullKey = key + (data ? '|loaded' : '');
+    if (fullKey === renderedKey) return; /* không vẽ lại khi không đổi, để giữ chữ đang gõ */
+
+    const typed = { answer: ($('#c-answer') || {}).value, contact: ($('#c-contact') || {}).value };
+    renderedKey = fullKey;
     $('#detail').innerHTML = `
       <div class="detail-media type-${it.type}">${mediaHTML(it)}</div>
-      ${message ? `<p class="flash" role="status">${esc(message)}</p>` : ''}
-      <div class="tags"><span class="badge badge-${it.type}">${TYPES[it.type]}</span><span class="status s-${it.status}">${STATUS[it.status]}</span><span class="code">${esc(it.id)}</span>${it.sample ? '<span class="hint">Dữ liệu minh họa</span>' : ''}</div>
+      <div class="tags"><span class="badge badge-${it.type}">${TYPES[it.type]}</span><span class="status s-${it.status}">${STATUS[it.status]}</span><span class="code">${esc(it.code)}</span></div>
       <h2 id="detail-title">${esc(it.name)}</h2>
       <dl>
         <dt>Danh mục</dt><dd>${CATEGORIES[it.category].label}</dd>
         <dt>Địa điểm</dt><dd>${esc(it.location)}</dd>
         <dt>${it.type === 'lost' ? 'Ngày mất' : 'Ngày nhặt'}</dt><dd>${fmtDate(it.date)}</dd>
         <dt>Mô tả</dt><dd>${esc(it.desc)}</dd>
-        <dt>Liên hệ</dt><dd>${it.claim && it.claim.approved && it.contact ? esc(it.contact) : 'Được ẩn cho đến khi xác minh'}</dd>
+        <dt>Liên hệ</dt><dd>${isOwner(it) && data ? esc(data.ownerContact) : 'Chỉ mở cho người được xác minh'}</dd>
       </dl>
       ${trackHTML(it.status)}
-      ${actionHTML(it)}
+      ${actionHTML(it, data)}
       ${matchesHTML(it)}
       <h3>Nhật ký xử lý</h3>
-      <ol class="log">${it.log.map((l) => `<li><time>${fmtTime(l.t)}</time><span>${esc(l.text)}</span></li>`).join('')}</ol>
-      ${it.sample ? '' : '<p style="margin-top:24px"><button class="btn btn-ghost btn-danger btn-sm" type="button" data-act="delete">Xóa tin này</button></p>'}`;
+      ${logHTML(it)}
+      ${isOwner(it) ? '<p style="margin-top:24px"><button class="btn btn-ghost btn-danger btn-sm" type="button" data-act="delete">Xóa tin này</button></p>' : ''}`;
+    if ($('#c-answer') && typed.answer) $('#c-answer').value = typed.answer;
+    if ($('#c-contact') && typed.contact) $('#c-contact').value = typed.contact;
+
+    if (user && fb && !data) {
+      loadPrivate(it).then((loaded) => {
+        privateCache.set(key, loaded);
+        if (itemDialog.open && currentId === it.id) renderDetail();
+      });
+    }
   }
 
-  function updateItem(it, logText, message) {
-    addLog(it, logText);
-    saveItems();
-    renderList();
-    renderDetail(message);
-    itemDialog.scrollTop = 0;
+  /* Gửi một thay đổi; khóa nút trong lúc chờ để không bấm hai lần */
+  async function send(button, job, done) {
+    if (button) button.disabled = true;
+    const slow = setTimeout(() => toast('Mạng chậm, đang chờ máy chủ phản hồi…', true), 9000);
+    try {
+      await job();
+      toast(done);
+    } catch (err) {
+      toast(errorText(err), true);
+    } finally {
+      clearTimeout(slow);
+      if (button) button.disabled = false;
+    }
   }
 
   itemDialog.addEventListener('submit', (e) => {
     e.preventDefault();
     const it = findItem(currentId);
-    if (!it || it.status !== 'new') return;
+    if (!it || !user || it.status !== 'new') return;
     const answer = $('#c-answer'), contact = $('#c-contact');
     const answerMsg = answer.value.trim().length < 8 ? 'Mô tả ít nhất 8 ký tự để có thể đối chiếu.' : '';
     const contactMsg = contactError(contact.value.trim());
@@ -1251,25 +1390,43 @@ document.addEventListener('DOMContentLoaded', function () {
     answer.setAttribute('aria-invalid', String(!!answerMsg));
     contact.setAttribute('aria-invalid', String(!!contactMsg));
     if (answerMsg || contactMsg) { (answerMsg ? answer : contact).focus(); return; }
-    it.claim = { answer: answer.value.trim(), contact: contact.value.trim(), approved: false };
-    it.status = 'verifying';
-    updateItem(it, 'Nhận yêu cầu xác minh', 'Đã ghi nhận yêu cầu. Bước tiếp theo là đối chiếu (mô phỏng ngay bên dưới).');
+
+    send(e.submitter, () => {
+      const batch = fb.writeBatch(fb.db);
+      batch.set(claimRef(it.id, user.uid), { answer: answer.value.trim(), contact: contact.value.trim() || user.email, createdAt: fb.serverTimestamp() });
+      batch.update(itemRef(it.id), { status: 'verifying', claimUid: user.uid, claimedAt: fb.serverTimestamp() });
+      return batch.commit();
+    }, 'Đã gửi yêu cầu. Chờ người đăng đối chiếu.');
   });
+
+  async function deleteItem(id) {
+    const claims = await fb.getDocs(fb.collection(fb.db, 'items', id, 'claims'));
+    const batch = fb.writeBatch(fb.db);
+    claims.forEach((c) => batch.delete(c.ref));
+    batch.delete(privateRef(id, 'secret'));
+    batch.delete(privateRef(id, 'contact'));
+    batch.delete(itemRef(id));
+    await batch.commit();
+  }
 
   itemDialog.addEventListener('click', (e) => {
     const open = e.target.closest('[data-open]');
     if (open) { openItem(open.dataset.open); return; }
     const btn = e.target.closest('[data-act]');
-    const it = findItem(currentId);
-    if (!btn || !it) return;
+    if (!btn) return;
     const act = btn.dataset.act;
-    if (act === 'approve' && it.claim) { it.claim.approved = true; updateItem(it, 'Thông tin khớp, đã xác minh', 'Xác minh thành công. Thông tin liên hệ đã được mở.'); }
-    if (act === 'reject') { it.claim = null; it.status = 'new'; updateItem(it, 'Từ chối yêu cầu vì thông tin không khớp', 'Đã từ chối. Tin trở lại trạng thái Mới đăng.'); }
-    if (act === 'return') { it.status = 'returned'; updateItem(it, 'Đã trao trả', 'Đã trao trả. Cảm ơn bạn!'); }
-    if (act === 'delete') confirmTwice(btn, 'Bấm lần nữa để xóa', () => {
-      items = items.filter((o) => o.id !== it.id);
-      saveItems(); refresh(); itemDialog.close(); $('#post-success').hidden = true; toast(`Đã xóa tin ${it.id}.`);
-    });
+    if (act === 'login') { signIn(); return; }
+    const it = findItem(currentId);
+    if (!it || !user) return;
+    const update = (changes, message) => send(btn, () => fb.updateDoc(itemRef(it.id), changes), message);
+    if (act === 'approve') update({ approved: true, approvedAt: fb.serverTimestamp() }, 'Đã xác nhận. Người yêu cầu giờ thấy được liên hệ của bạn.');
+    if (act === 'reject') update({ status: 'new', claimUid: null, approved: false, rejectedAt: fb.serverTimestamp() }, 'Đã mở lại tin.');
+    if (act === 'return') update({ status: 'returned', returnedAt: fb.serverTimestamp() }, 'Đã trao trả. Cảm ơn bạn!');
+    if (act === 'delete') confirmTwice(btn, 'Bấm lần nữa để xóa', () => send(btn, async () => {
+      await deleteItem(it.id);
+      if (itemDialog.open) itemDialog.close();
+      $('#post-success').hidden = true;
+    }, 'Đã xóa tin.'));
   });
 
   /* Đóng hộp thoại bằng nút × hoặc bấm ra ngoài */
@@ -1285,6 +1442,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let photo = '';
   let photoJob = 0;
   let submitted = false;
+  let sending = false;
 
   const LONG_NUMBER_MSG = 'Bỏ dãy số dài (điện thoại, giấy tờ, tài khoản) khỏi phần công khai. Số liên hệ điền ở ô Liên hệ.';
   const RULES = {
@@ -1315,7 +1473,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('#date-label').textContent = type === 'lost' ? 'Ngày mất' : 'Ngày nhặt được';
     $('#desc-count').textContent = `${form.elements.desc.value.length}/500 ký tự`;
     $('#preview').innerHTML = ticketHTML({
-      id: 'LF-····', type, category, photo, icon: CATEGORIES[category].icon, status: 'new',
+      id: 'preview', code: 'LF-······', type, category, photo, icon: CATEGORIES[category].icon, status: 'new',
       name: value('name') || 'Tên món đồ', location: value('location') || 'Địa điểm', date: value('date')
     }, true);
   }
@@ -1327,22 +1485,27 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   form.addEventListener('change', updatePreview);
 
-  /* Thu nhỏ ảnh về tối đa 640px để vừa bộ nhớ trình duyệt */
+  /* Thu nhỏ ảnh để vừa một bản ghi Firestore (không cần dịch vụ lưu ảnh trả phí) */
   function shrinkImage(file) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
-        const scale = Math.min(1, 640 / Math.max(img.width, img.height));
         const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(img.width * scale));
-        canvas.height = Math.max(1, Math.round(img.height * scale));
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#fff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        let data = '';
+        for (const [side, quality] of [[640, 0.75], [640, 0.55], [480, 0.55], [320, 0.5]]) {
+          const scale = Math.min(1, side / Math.max(img.width, img.height));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          data = canvas.toDataURL('image/jpeg', quality);
+          if (data.length <= MAX_PHOTO) break;
+        }
         URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL('image/jpeg', 0.75));
+        if (data.length <= MAX_PHOTO) resolve(data); else reject(new Error('too-big'));
       };
       img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('unreadable')); };
       img.src = url;
@@ -1362,7 +1525,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const data = await shrinkImage(file);
       if (job === photoJob) { photo = data; updatePreview(); }
     } catch (err) {
-      if (job === photoJob) fail('Không đọc được ảnh này. Hãy thử ảnh khác.');
+      if (job === photoJob) fail('Không dùng được ảnh này. Hãy thử ảnh khác.');
     } finally {
       if (job === photoJob) $('#submit-post').disabled = false;
     }
@@ -1374,10 +1537,12 @@ document.addEventListener('DOMContentLoaded', function () {
     FIELDS.forEach((n) => { $('#e-' + n).textContent = ''; form.elements[n].removeAttribute('aria-invalid'); });
     $('#e-photo').textContent = '';
   }
-  form.addEventListener('reset', () => setTimeout(() => { resetFormState(); $('#post-success').hidden = true; updatePreview(); }, 0));
+  form.addEventListener('reset', () => setTimeout(() => { resetFormState(); updatePreview(); }, 0));
+  form.querySelector('[type=reset]').addEventListener('click', () => { $('#post-success').hidden = true; });
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
     submitted = true;
     const bad = FIELDS.filter((n) => !validateField(n));
     if (bad.length) {
@@ -1386,45 +1551,79 @@ document.addEventListener('DOMContentLoaded', function () {
       toast(`Còn ${bad.length} ô cần sửa trước khi đăng.`, true);
       return;
     }
-    const number = items.reduce((max, it) => Math.max(max, Number(it.id.slice(3))), 1000) + 1;
-    const category = value('category');
-    const item = {
-      id: 'LF-' + number, type: value('type'), name: value('name'), category, icon: CATEGORIES[category].icon,
-      location: value('location'), date: value('date'), desc: value('desc'), contact: value('contact'), secret: value('secret'),
-      photo, status: 'new', claim: null, sample: false, createdAt: Date.now(), log: [{ t: Date.now(), text: 'Đăng tin' }]
+    if (!user) { signIn(); return; } /* giữ nguyên nội dung đã điền */
+
+    const type = value('type'), category = value('category');
+    const post = {
+      type, category, name: value('name'), location: value('location'), date: value('date'), desc: value('desc'), photo,
+      status: 'new', ownerUid: user.uid, claimUid: null, approved: false
     };
-    items.unshift(item);
-    saveItems();
+    const contact = value('contact') || user.email, secret = value('secret');
 
-    const type = item.type;
-    form.reset();
-    form.elements.type.value = type;
-    resetFormState();
-    clearFilters();
+    sending = true;
+    const button = $('#submit-post');
+    await send(button, async () => {
+      const ref = fb.doc(fb.collection(fb.db, 'items'));
+      const batch = fb.writeBatch(fb.db);
+      batch.set(ref, Object.assign({ createdAt: fb.serverTimestamp() }, post));
+      batch.set(privateRef(ref.id, 'contact'), { value: contact });
+      batch.set(privateRef(ref.id, 'secret'), { value: secret });
+      await batch.commit();
 
-    const matches = findMatches(item);
-    const box = $('#post-success');
-    box.innerHTML = `<strong>Đã đăng tin ${item.id}.</strong>
-      <p>${matches.length ? `Có ${matches.length} tin có thể khớp với món của bạn:` : 'Tin đang ở trạng thái Mới đăng. Chưa có tin nào khớp.'}</p>
-      ${matches.length ? `<ul class="matches">${matches.map((m) => `<li><button type="button" data-open="${m.id}"><span>${TYPES[m.type]}: ${esc(m.name)}, ${esc(m.location)}</span><span class="code">${m.id}</span></button></li>`).join('')}</ul>` : ''}
-      <div class="actions"><button class="btn btn-ghost btn-sm" type="button" data-open="${item.id}">Xem tin vừa đăng</button></div>`;
-    box.hidden = false;
-    toast(`Đã đăng tin ${item.id}. Dữ liệu chỉ lưu trên trình duyệt này.`);
-    updatePreview();
+      form.reset();
+      form.elements.type.value = type;
+      resetFormState();
+      clearFilters();
+      updatePreview();
+
+      const mine = findItem(ref.id);
+      const matches = mine ? findMatches(mine) : [];
+      const result = $('#post-success');
+      result.innerHTML = `<strong>Đã đăng tin LF-${esc(ref.id.slice(0, 6).toUpperCase())}.</strong>
+        <p>${matches.length ? `Có ${matches.length} tin có thể khớp với món của bạn:` : 'Tin đang ở trạng thái Mới đăng. Chưa có tin nào khớp.'}</p>
+        ${matches.length ? matchListHTML(matches) : ''}
+        <div class="actions"><button class="btn btn-ghost btn-sm" type="button" data-open="${esc(ref.id)}">Xem tin vừa đăng</button></div>`;
+      result.hidden = false;
+    }, 'Đã đăng tin.');
+    sending = false;
   });
 
-  /* ---------- 8. ĐIỀU HƯỚNG CÁC NÚT ---------- */
+  /* ---------- 8. GỢI Ý TIN CÓ THỂ KHỚP ---------- */
+  /* Khác loại, cùng danh mục, có từ trùng trong tên; cộng điểm nếu trùng địa điểm */
+  const STOP = new Set(['cái', 'chiếc', 'con', 'một', 'màu', 'có', 'và', 'ở', 'bị', 'mất', 'nhặt', 'được', 'đồ', 'của', 'không', 'phòng', 'khu', 'tầng']);
+  const keywords = (s) => new Set(words(s).filter((w) => !STOP.has(w)));
+  const overlap = (a, b) => Array.from(keywords(a)).filter((w) => keywords(b).has(w)).length;
+
+  function findMatches(item) {
+    return items
+      .filter((o) => o.id !== item.id && o.type !== item.type && o.category === item.category && o.status !== 'returned')
+      .map((o) => {
+        const nameHits = overlap(item.name, o.name);
+        const score = nameHits ? 2 + Math.min(nameHits, 2) * 2 + (overlap(item.location, o.location) ? 2 : 0) : 0;
+        return { item: o, score };
+      })
+      .filter((m) => m.score >= 4)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map((m) => m.item);
+  }
+
+  /* ---------- 9. ĐIỀU HƯỚNG CÁC NÚT ---------- */
   function scrollToEl(el) { el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
 
   const ACTIONS = {
     search() { clearFilters(); scrollToEl($('#tim-do')); if (finePointer) $('#q').focus({ preventScroll: true }); },
     'post-lost'() { startPost('lost'); },
     'post-found'() { startPost('found'); },
-    view() { if (items.length) openItem(filteredItems()[0] ? filteredItems()[0].id : items[0].id); else ACTIONS['post-lost'](); },
+    view() {
+      const first = filteredItems()[0] || items[0];
+      if (first) openItem(first.id);
+      else { toast('Chưa có tin nào để xem.', true); scrollToEl($('#tim-do')); }
+    },
     verify() {
-      const target = items.find((i) => i.status === 'verifying') || items.find((i) => i.status === 'new');
+      const target = items.find(needsMyReview) || items.find((i) => i.status === 'new' && !isOwner(i));
       if (target) openItem(target.id);
-      else toast('Không còn tin nào chờ xác minh. Bấm “Khôi phục dữ liệu mẫu” để thử lại.', true);
+      else toast('Chưa có tin nào cần xác minh.', true);
     },
     about() { $('#about-dialog').showModal(); }
   };
@@ -1437,6 +1636,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   document.addEventListener('click', (e) => {
+    const auth = e.target.closest('[data-auth]');
+    if (auth) { if (user) fb.signOut(fb.auth).then(() => toast('Đã đăng xuất.')); else signIn(); }
     const go = e.target.closest('[data-go]');
     if (go && ACTIONS[go.dataset.go]) ACTIONS[go.dataset.go]();
     if (e.target.closest('[data-clear]')) clearFilters();
@@ -1455,7 +1656,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('click', (e) => { if (!e.target.closest('.menu-btn')) setMenu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-  /* ---------- 9. MÃ QR (tạo ngay trong trình duyệt) ---------- */
+  /* ---------- 10. MÃ QR (tạo ngay trong trình duyệt) ---------- */
   function drawQR(canvas, text) {
     qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
     const qr = qrcode(0, 'M');
@@ -1514,7 +1715,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   if (online) { $('#qr-url').value = pageUrl; makeStationQR(pageUrl); }
 
-  /* ---------- 10. HIỆU ỨNG GIAO DIỆN ---------- */
+  /* ---------- 11. HIỆU ỨNG GIAO DIỆN ---------- */
   /* Hiện dần khi cuộn, kèm một vệt sáng lướt qua thẻ */
   if ('IntersectionObserver' in window) {
     const revealer = new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -1554,9 +1755,9 @@ document.addEventListener('DOMContentLoaded', function () {
         el.style.transform = `translate3d(${(mouseX * depth).toFixed(1)}px, ${(mouseY * depth - scrolled * depth * 0.0025).toFixed(1)}px, 0)`;
       });
     }
-    const box = steps.getBoundingClientRect();
+    const rect = steps.getBoundingClientRect();
     const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    const progress = atEnd || reduceMotion ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.82 - box.top) / (box.height + window.innerHeight * 0.2)));
+    const progress = atEnd || reduceMotion ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.82 - rect.top) / (rect.height + window.innerHeight * 0.2)));
     steps.style.setProperty('--p', progress.toFixed(3));
     $$('.step', steps).forEach((s, i) => s.classList.toggle('on', progress > i / 3.3));
   }
@@ -1571,18 +1772,13 @@ document.addEventListener('DOMContentLoaded', function () {
     schedule();
   });
 
-  /* ---------- 11. KHỞI ĐỘNG ---------- */
-  /* Đồng bộ khi mở trang ở nhiều tab */
-  window.addEventListener('storage', (e) => {
-    if (e.key !== STORE_KEY) return;
-    items = loadItems();
-    refresh();
-    if (itemDialog.open) renderDetail();
-  });
-
+  /* ---------- 12. KHỞI ĐỘNG ---------- */
+  renderAuth();
   refresh();
   updatePreview();
   schedule();
+  if (inApp) toast('Bạn đang mở trong ứng dụng. Để đăng nhập, hãy mở bằng Chrome hoặc Safari.', true);
+  connect();
 });
 </script>
 
